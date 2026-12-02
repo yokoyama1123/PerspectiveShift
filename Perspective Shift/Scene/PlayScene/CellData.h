@@ -51,5 +51,7 @@ namespace Yokoyama
 
         // 中心から各軸までの距離(当たり判定)
         static constexpr DirectX::SimpleMath::Vector3 DISTANCE = {SIZE / 2, SIZE / 2, SIZE / 2};
+        // ゴールの中心から各軸までの距離(当たり判定)
+        static constexpr DirectX::SimpleMath::Vector3 GOAL_DISTANCE = {SIZE / 2.5f, SIZE / 2.5f, SIZE / 2.5f};
     };
 }

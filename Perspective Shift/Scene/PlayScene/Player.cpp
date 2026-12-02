@@ -69,35 +69,35 @@ void Yokoyama::Player::Update(const GameContext& gameContext, float elapsedTime,
     // キーボードによるプレイヤーの動き
     if (Keyboard::Get().GetState().W && Keyboard::Get().GetState().D)       // WDキー(右前方向)
     {
-        Move(forwardRight, direction, forward, elapsedTime);
+        Move(forwardRight, direction, forward);
     }
     else if (Keyboard::Get().GetState().W && Keyboard::Get().GetState().A)  // WAキー(左前方向)
     {
-        Move(forwardLeft, direction, forward, elapsedTime);
+        Move(forwardLeft, direction, forward);
     }
     else if (Keyboard::Get().GetState().S && Keyboard::Get().GetState().D)  // SDキー(右後ろ方向)
     {
-        Move(backwardRight, direction, forward, elapsedTime);
+        Move(backwardRight, direction, forward);
     }
     else if (Keyboard::Get().GetState().S && Keyboard::Get().GetState().A)  // SAキー(左後ろ方向)
     {
-        Move(backwardLeft, direction, forward, elapsedTime);
+        Move(backwardLeft, direction, forward);
     }
     else if (Keyboard::Get().GetState().W)                                  // Wキー(前方向)
     {
-        Move(forward, direction, forward, elapsedTime);
+        Move(forward, direction, forward);
     }
     else if (Keyboard::Get().GetState().S)                                  // Sキー(後ろ方向)
     {
-        Move(backward, direction, forward, elapsedTime);
+        Move(backward, direction, forward);
     }
     else if (Keyboard::Get().GetState().D)                                  // Dキー(右方向)
     {   
-        Move(right, direction, forward, elapsedTime);
+        Move(right, direction, forward);
     }
     else if (Keyboard::Get().GetState().A)                                  // Aキー(左方向)
     {   
-        Move(left, direction, forward, elapsedTime);
+        Move(left, direction, forward);
     }
 
     // スペースキーでジャンプ
@@ -230,7 +230,7 @@ void Yokoyama::Player::SetCanJump(bool canJump)
 /// <param name="direction">カメラからプレイヤー方向の単位ベクトル</param>
 /// <param name="forward">プレイヤーの正面方向の単位ベクトル</param>
 /// <param name="elapsedTime">elapsedTime</param>
-void Yokoyama::Player::Move(SimpleMath::Vector3 orientation, SimpleMath::Vector3 direction, DirectX::SimpleMath::Vector3 forward, float elapsedTime)
+void Yokoyama::Player::Move(SimpleMath::Vector3 orientation, SimpleMath::Vector3 direction, DirectX::SimpleMath::Vector3 forward)
 {
     float dot{};
     // 回転軸（y軸）

@@ -80,7 +80,7 @@ namespace Yokoyama
 
         //----- メンバー関数 -----//
         // プレイヤーの移動
-        void Move(DirectX::SimpleMath::Vector3 orientation, DirectX::SimpleMath::Vector3 direction, DirectX::SimpleMath::Vector3 forward, float elapsedTime);
+        void Move(DirectX::SimpleMath::Vector3 orientation, DirectX::SimpleMath::Vector3 direction, DirectX::SimpleMath::Vector3 forward);
         //プレイヤーの呼吸
         void BreathingMove(float elapsedTime);
         //----------//

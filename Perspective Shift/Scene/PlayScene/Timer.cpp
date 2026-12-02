@@ -80,7 +80,7 @@ void Yokoyama::Timer::Render(GameContext& gameContext)
 	numberPosition.y = POSITION.y;
 	for (size_t i = 0; i < m_timeDigits.size(); i++)
 	{
-		// ˆÊ’uŒvŽZ(‰E‹l‚ß‚É‚·‚éê‡‚Íæ“ª‚ÌˆÊ’u‚ð’²®)
+		// ˆÊ’uŒvŽZ
 		numberPosition.x = POSITION.x + (i * m_numberRECTs[0].right * SCALE * 1.1f);
 
 		gameContext.spriteBatch.Draw(

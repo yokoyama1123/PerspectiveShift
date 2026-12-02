@@ -303,6 +303,7 @@ void Yokoyama::Stage::SetBoundingBox()
                 SimpleMath::Vector3{ CellData::SIZE * m_cellDatas[i].stagePosition.x + CellData::SIZE / 2,
                                      CellData::SIZE * m_cellDatas[i].stagePosition.y + CellData::SIZE / 2,
                                    -(CellData::SIZE * m_cellDatas[i].stagePosition.z + CellData::SIZE / 2) };
+            m_cellDatas[i].boundingBox.Extents = CellData::GOAL_DISTANCE;
         }
         // ”Âƒ|ƒŠƒSƒ“‚Ì“–‚½‚è”»’è
         else if (m_cellDatas[i].type != CellType::Player)
