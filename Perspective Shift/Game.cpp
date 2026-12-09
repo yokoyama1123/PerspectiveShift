@@ -134,7 +134,11 @@ void Game::Initialize(HWND window, int width, int height)
     // ステージクリアのテクスチャの読み込み
     DX::ThrowIfFailed(CreateDDSTextureFromFile(device, L"Resources/Textures/StageClear.dds", nullptr, m_stageClearTexture.ReleaseAndGetAddressOf()));
     // リザルトシーンの背景テクスチャの読み込み
-    DX::ThrowIfFailed(CreateDDSTextureFromFile(device, L"Resources/Textures/ResultBackground.dds", nullptr, m_ResultBackgroundTexture.ReleaseAndGetAddressOf()));
+    DX::ThrowIfFailed(CreateDDSTextureFromFile(device, L"Resources/Textures/ResultBackground.dds", nullptr, m_resultBackgroundTexture.ReleaseAndGetAddressOf()));
+    // ステージセレクトの指示(右)テクスチャの読み込み
+    DX::ThrowIfFailed(CreateDDSTextureFromFile(device, L"Resources/Textures/StageSelectRight.dds", nullptr, m_stageSelectRightTexture.ReleaseAndGetAddressOf()));
+    // ステージセレクトの指示(左)テクスチャの読み込み
+    DX::ThrowIfFailed(CreateDDSTextureFromFile(device, L"Resources/Textures/StageSelectLeft.dds", nullptr, m_stageSelectLeftTexture.ReleaseAndGetAddressOf()));
     //----------//
 
     //-----サウンドハンドル-----//
@@ -179,7 +183,9 @@ void Game::Initialize(HWND window, int width, int height)
         m_numbersTexture,           // <- 数字のテクスチャ
         m_cameramodeTexture,        // <- カメラモード時のテクスチャ
         m_stageClearTexture,        // <- ステージクリアのテクスチャ
-        m_ResultBackgroundTexture,  // <- リザルトシーンの背景テクスチャ
+        m_resultBackgroundTexture,  // <- リザルトシーンの背景テクスチャ
+        m_stageSelectRightTexture,  // <- ステージセレクトの指示(右)テクスチャ
+        m_stageSelectLeftTexture,   // <- ステージセレクトの指示(左)テクスチャ
         m_titleBGM.get(),           // <- タイトルシーンのBGM
         m_palyBGM.get(),            // <- プレイシーンのBGM
         m_jumpSound.get(),          // <- ジャンプの効果音

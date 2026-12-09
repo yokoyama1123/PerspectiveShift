@@ -76,6 +76,10 @@ struct GameContext
     Microsoft::WRL::ComPtr<ID3D11ShaderResourceView>& stageClearTexture;
     // リザルトシーンの背景テクスチャ
     Microsoft::WRL::ComPtr<ID3D11ShaderResourceView>& resultBackgroundTexture;
+    // ステージセレクトの指示(右)テクスチャ
+    Microsoft::WRL::ComPtr<ID3D11ShaderResourceView>& stageSelectRightTexture;
+    // ステージセレクトの指示(左)テクスチャ
+    Microsoft::WRL::ComPtr<ID3D11ShaderResourceView>& stageSelectLeftTexture;
     //----------//
 
     //-----サウンド-----//

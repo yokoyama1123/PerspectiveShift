@@ -106,7 +106,11 @@ private:
     // ステージクリアのテクスチャ
     Microsoft::WRL::ComPtr<ID3D11ShaderResourceView> m_stageClearTexture;
     // リザルトシーンの背景テクスチャ
-    Microsoft::WRL::ComPtr<ID3D11ShaderResourceView> m_ResultBackgroundTexture;
+    Microsoft::WRL::ComPtr<ID3D11ShaderResourceView> m_resultBackgroundTexture;
+    // ステージセレクトの指示(右)テクスチャ
+    Microsoft::WRL::ComPtr<ID3D11ShaderResourceView> m_stageSelectRightTexture;
+    // ステージセレクトの指示(左)テクスチャ
+    Microsoft::WRL::ComPtr<ID3D11ShaderResourceView> m_stageSelectLeftTexture;
     //----------//
 
     //-----サウンドハンドル-----//

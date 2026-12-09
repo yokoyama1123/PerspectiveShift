@@ -259,7 +259,6 @@ void Yokoyama::Camera::DefaultUpdate(GameContext& gameContext, Mouse::State stat
         m_target = m_eye + lookDir;
         break;
     case Yokoyama::Camera::CameraMode::Switching:
-
         //最終的なカメラとターゲットの位置を設定
         if (m_switchTargetPercent == 0.0f)
         {
