@@ -25,6 +25,9 @@ struct GameContext
 	// キーボードステートトラッカー
 	DirectX::Keyboard::KeyboardStateTracker& keyboardTracker;
 
+    //マウスのステートトラッカー
+    DirectX::Mouse::ButtonStateTracker& mouseTracker;
+
 	// コモンステート
 	DirectX::CommonStates& commonStates;
 

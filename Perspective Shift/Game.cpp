@@ -24,6 +24,7 @@ using Microsoft::WRL::ComPtr;
 
 Game::Game() noexcept(false)
     : m_keyboardTracker{}
+    , m_mouseTracker{}
     , m_states{}
     , m_debugRenderer{}
 {
@@ -101,7 +102,6 @@ void Game::Initialize(HWND window, int width, int height)
     //マスター音量の調節
     m_audioEngine->SetMasterVolume(SOUND_VOLUME);
 
-
     // ----- モデルの読み込み ----- //
     m_mOutsideWorld   = Model::CreateFromCMO(device, L"Resources/Models/OutsideWorld.cmo", fx);
     m_mPlayer         = Model::CreateFromCMO(device, L"Resources/Models/Player.cmo", fx);
@@ -164,6 +164,7 @@ void Game::Initialize(HWND window, int width, int height)
         m_timer,                    // <- StepTimer
         *m_deviceResources,         // <- DeviceResources
         m_keyboardTracker,          // <- KeyboardTracker
+        m_mouseTracker,             // <- MouseTracker
         *m_states,                  // <- CommonStates
         *m_debugRenderer,           // <- DebugRenderer 
         m_projection,               // <- プロゼクション行列
@@ -231,6 +232,10 @@ void Game::Update(DX::StepTimer const& timer)
     // キーボードトラッカーの更新
     auto keyboard = Keyboard::Get().GetState();
     m_keyboardTracker.Update(keyboard);
+
+    // マウスの更新
+    auto mouse = Mouse::Get().GetState();
+    m_mouseTracker.Update(mouse);
 
     //オーディオエンジンの更新
     if (!m_audioEngine->Update())

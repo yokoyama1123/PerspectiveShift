@@ -40,7 +40,7 @@ Yokoyama::Camera::Camera(int windowWidth, int windowHeight)
 void Yokoyama::Camera::Update(GameContext& gameContext, float elapsedTime, const DirectX::SimpleMath::Vector3& target)
 {
     // マウスのステートを取得
-    auto state = Mouse::Get().GetState();
+    auto state = gameContext.mouseTracker.GetLastState();
 
     // トラッカー更新
     m_tracker.Update(state);
@@ -179,8 +179,8 @@ void Yokoyama::Camera::DefaultUpdate(GameContext& gameContext, Mouse::State stat
     // 速度の初期化
     m_velocity = SimpleMath::Vector3::Zero;
 
-    // カメラモードの切り替え(左コントロールキー)
-    if (gameContext.keyboardTracker.pressed.LeftControl)
+    // カメラモードの切り替え(左コントロールキーか左クリック)
+    if (gameContext.keyboardTracker.pressed.LeftControl|| gameContext.mouseTracker.leftButton == Mouse::ButtonStateTracker::PRESSED)
     {
         if (m_cameraMode == Camera::CameraMode::Tracking)
         {

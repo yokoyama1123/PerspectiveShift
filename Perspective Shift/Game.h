@@ -140,6 +140,9 @@ private:
 
     // キーボードトラッカー
     DirectX::Keyboard::KeyboardStateTracker m_keyboardTracker;
+
+    //マウストラッカー
+    DirectX::Mouse::ButtonStateTracker m_mouseTracker;
     
     // オーディオエンジン
     std::unique_ptr<DirectX::AudioEngine> m_audioEngine;
