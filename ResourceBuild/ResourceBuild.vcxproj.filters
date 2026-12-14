@@ -21,7 +21,7 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <MeshContentTask Include="Models\OutsideWorld.obj">
+    <MeshContentTask Include="Models\Player.obj">
       <Filter>Models</Filter>
     </MeshContentTask>
   </ItemGroup>
